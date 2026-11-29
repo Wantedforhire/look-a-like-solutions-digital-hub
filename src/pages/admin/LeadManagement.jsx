@@ -8,7 +8,10 @@ import { exportToCsv, formatDate } from "@/lib/adminUtils";
 import { Download, ChevronDown, ChevronUp, Save, Inbox, TrendingUp } from "lucide-react";
 
 const statusOptions = ["New", "Contacted", "Qualified", "Proposal Sent", "Converted", "Not Interested"];
+const statusFilterOptions = [...statusOptions, "Closed"];
 const priorityOptions = ["High", "Medium", "Low"];
+
+const normalizeLeadStatus = (status) => String(status ?? "").trim().toLowerCase();
 
 export default function LeadManagement() {
   const qc = useQueryClient();
@@ -36,7 +39,7 @@ export default function LeadManagement() {
   const filtered = rows
     .filter((r) => (tab === "growth" ? r.serviceInterest === "Growth Audit" : r.serviceInterest !== "Growth Audit"))
     .filter((r) => (!search || [r.name, r.email, r.company].some((v) => String(v || "").toLowerCase().includes(search.toLowerCase()))))
-    .filter((r) => (!statusFilter || r.status === statusFilter));
+    .filter((r) => !statusFilter || normalizeLeadStatus(r.status) === normalizeLeadStatus(statusFilter));
 
   const toggleCheck = (id) => setChecked((c) => c.includes(id) ? c.filter((x) => x !== id) : [...c, id]);
   const allChecked = filtered.length > 0 && checked.length === filtered.length;
@@ -64,7 +67,7 @@ export default function LeadManagement() {
 
       <div className="flex flex-wrap gap-3 mb-4">
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, email, company..." className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm flex-1 min-w-[200px] focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 outline-none" />
-        <Select value={statusFilter} onChange={setStatusFilter} options={statusOptions} placeholder="All Statuses" />
+        <Select value={statusFilter} onChange={setStatusFilter} options={statusFilterOptions} placeholder="All Statuses" />
       </div>
 
       {checked.length > 0 && (
