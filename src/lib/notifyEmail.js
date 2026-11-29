@@ -1,5 +1,3 @@
-import { base44 } from "@/api/base44Client";
-
 /**
  * HTML-entity escapes a value for safe interpolation into email HTML bodies.
  */
@@ -8,13 +6,10 @@ export function esc(value) {
 }
 
 /**
- * Sends a notification email for form submissions.
- * Fire-and-forget — never blocks the form success flow.
+ * Form notifications are delivered by authenticated entity-trigger workflows.
+ * Keep this compatibility helper non-operational so public pages cannot spend
+ * integration credits by directly invoking an email service.
  */
-export async function sendFormNotificationEmail(subject, body) {
-  try {
-    await base44.functions.invoke("sendFormNotification", { subject, body });
-  } catch (e) {
-    console.error("Notification email failed:", e);
-  }
+export async function sendFormNotificationEmail() {
+  return undefined;
 }
