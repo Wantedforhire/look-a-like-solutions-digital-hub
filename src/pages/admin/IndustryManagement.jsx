@@ -6,7 +6,6 @@ import AdminTable, { ActionButton } from "@/components/admin/AdminTable";
 import { Field, TextInput, TextArea, Select } from "@/components/admin/FormFields";
 import { getIcon } from "@/lib/iconMap";
 import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
-import { slugify } from "@/lib/adminUtils";
 
 const iconOptions = ["Building2", "Stethoscope", "GraduationCap", "Home", "ShoppingCart", "Hotel", "Factory", "Landmark", "Store", "Briefcase"];
 

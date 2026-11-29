@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import AdminTable, { ActionButton } from "@/components/admin/AdminTable";
-import { StatusBadge } from "@/components/admin/Badges";
 import { Field, TextInput, TextArea, Select, Toggle } from "@/components/admin/FormFields";
 import MediaPicker from "@/components/admin/MediaPicker";
 import { Plus, Pencil, Trash2, X, Save, Star, Eye, EyeOff } from "lucide-react";

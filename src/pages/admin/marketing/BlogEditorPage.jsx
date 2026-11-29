@@ -106,7 +106,7 @@ export default function BlogEditorPage() {
       persist(f.status, { silent: true });
     }, 30000);
     return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [isNew, id]);
 
   // Restore an unsaved new post after a reload.
@@ -123,7 +123,7 @@ export default function BlogEditorPage() {
     } catch {
       /* ignore corrupt draft */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [isNew]);
 
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));

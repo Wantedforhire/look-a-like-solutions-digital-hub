@@ -1,5 +1,4 @@
 import SectionHeading from "@/components/ui-custom/SectionHeading";
-import ScrollReveal from "@/components/ui-custom/ScrollReveal";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import CTAButton from "@/components/ui-custom/CTAButton";
 import SchemaMarkup, { faqSchema } from "@/components/seo/SchemaMarkup";

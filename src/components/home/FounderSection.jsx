@@ -1,8 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import ScrollReveal from "@/components/ui-custom/ScrollReveal";
-import EyebrowLabel from "@/components/ui-custom/EyebrowLabel";
-import CTAButton from "@/components/ui-custom/CTAButton";
 
 export default function FounderSection() {
   const { data: team = [] } = useQuery({

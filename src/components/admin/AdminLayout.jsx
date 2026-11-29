@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Newspaper, Briefcase, Building2,
   Inbox, Users, Star, UserSquare2, Image as ImageIcon, Search, Menu,
   Settings, LogOut, ChevronLeft, ChevronDown, X,
-  Lightbulb, Download, Image, PhoneCall, Mail, UserCog, Layers, GraduationCap
+  Lightbulb, Download, PhoneCall, Mail, UserCog, Layers, GraduationCap
 } from "lucide-react";
 import { canAccessPath, ROLE_LABELS } from "@/lib/adminConfig";
 

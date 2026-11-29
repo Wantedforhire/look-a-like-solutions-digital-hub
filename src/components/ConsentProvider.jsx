@@ -48,7 +48,7 @@ export default function ConsentProvider({ children }) {
   useEffect(() => {
     setDefaultConsent();
     if (consent) pushConsentUpdate(consent);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   const save = useCallback((values) => {

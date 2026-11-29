@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import MediaCard from "@/components/admin/MediaCard";
-import { Upload, Copy, Trash2, X, Check, Loader2 } from "lucide-react";
+import { Upload, Copy, X, Check, Loader2 } from "lucide-react";
 
 export default function MediaLibrary() {
   const qc = useQueryClient();

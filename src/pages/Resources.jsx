@@ -3,7 +3,6 @@ import { base44 } from "@/api/base44Client";
 import MetaTags from "@/components/seo/MetaTags";
 import SchemaMarkup, { breadcrumbSchema } from "@/components/seo/SchemaMarkup";
 import ScrollReveal from "@/components/ui-custom/ScrollReveal";
-import SectionHeading from "@/components/ui-custom/SectionHeading";
 import ResourceCard from "@/components/shared/ResourceCard";
 import CTABand from "@/components/ui-custom/CTABand";
 

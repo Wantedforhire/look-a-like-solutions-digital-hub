@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import { getIcon } from "@/lib/iconMap";
-import { Plus, Pencil, Trash2, ArrowRight } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 
 const categories = ["Search & Discovery", "Social & Engagement", "Performance & Paid", "Creative & Brand", "Technical & Development", "Content & Strategy", "Reputation & Trust", "AI & Emerging"];
 

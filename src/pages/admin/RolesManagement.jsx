@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/adminUtils";
 import { useToast } from "@/components/ui/use-toast";
 import UserInviteDialog from "@/components/admin/UserInviteDialog";
 import {
-  Plus, Search, Shield, UserCog, Mail, Ban, RotateCcw, Send, X, Loader2,
+  Plus, Search, Shield, UserCog, Ban, RotateCcw, Send, X, Loader2,
   Users, UserCheck, Clock, UserX, Save, AlertTriangle
 } from "lucide-react";
 

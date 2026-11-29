@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
-import AdminTable, { ActionButton } from "@/components/admin/AdminTable";
+import AdminTable from "@/components/admin/AdminTable";
 import { StatusBadge } from "@/components/admin/Badges";
 import { formatDate, exportToCsv } from "@/lib/adminUtils";
 import { Download, X } from "lucide-react";
