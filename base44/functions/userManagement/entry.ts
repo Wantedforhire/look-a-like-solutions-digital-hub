@@ -95,6 +95,9 @@ export default async function(req) {
       if (!APP_ROLES.includes(role)) {
         return Response.json({ error: "Invalid role selection" }, { status: 400 });
       }
+      if (role === "super_admin" && !canManageRoles) {
+        return Response.json({ error: "Only a Super Admin can invite another Super Admin" }, { status: 403 });
+      }
 
       const existing = await base44.asServiceRole.entities.SiteUser.filter({ email });
       if (existing?.length > 0) {
