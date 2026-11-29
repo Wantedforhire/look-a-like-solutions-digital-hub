@@ -75,7 +75,7 @@ export default async function(req) {
     if (!isPublicGet) {
       let user = null;
       try { user = await base44.auth.me(); } catch {}
-      if (user && user.role !== "admin") {
+      if (!user || user.role !== "admin") {
         return Response.json({ error: "Forbidden" }, { status: 403 });
       }
     }
@@ -106,6 +106,7 @@ export default async function(req) {
       written
     });
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    console.error("Sitemap generation failed:", error);
+    return Response.json({ error: "Unable to generate sitemap" }, { status: 500 });
   }
 }
