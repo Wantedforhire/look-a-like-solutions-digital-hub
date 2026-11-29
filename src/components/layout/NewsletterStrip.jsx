@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { sendFormNotificationEmail } from "@/lib/notifyEmail";
+import { sendFormNotificationEmail, esc } from "@/lib/notifyEmail";
 import { Send, Check } from "lucide-react";
 
 export default function NewsletterStrip() {
@@ -20,7 +20,7 @@ export default function NewsletterStrip() {
       });
       sendFormNotificationEmail(
         "New Newsletter Subscriber",
-        `<h3>New Newsletter Subscriber</h3><p><b>Email:</b> ${email.trim()}</p>`
+        `<h3>New Newsletter Subscriber</h3><p><b>Email:</b> ${esc(email.trim())}</p>`
       );
       setDone(true);
       setEmail("");
