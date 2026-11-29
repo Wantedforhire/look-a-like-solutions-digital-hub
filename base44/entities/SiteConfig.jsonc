@@ -121,7 +121,14 @@
       "items": {
         "type": "string"
       },
-      "description": "Editor-role email whitelist"
+      "description": "Editor-role email whitelist",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
