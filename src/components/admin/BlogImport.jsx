@@ -17,33 +17,8 @@ export default function BlogImport({ onClose, onImported }) {
       const uploadRes = await base44.integrations.Core.UploadFile({ file });
       setStatus("extracting");
 
-      const extractRes = await base44.integrations.Core.ExtractDataFromUploadedFile({
-        file_url: uploadRes.file_url,
-        json_schema: {
-          type: "object",
-          properties: {
-            posts: {
-              type: "array",
-              items: {
-                type: "object",
-                properties: {
-                  title: { type: "string" },
-                  slug: { type: "string" },
-                  category: { type: "string" },
-                  excerpt: { type: "string" },
-                  content: { type: "string" },
-                  coverImage: { type: "string" },
-                  author: { type: "string" },
-                  publishDate: { type: "string" },
-                  metaTitle: { type: "string" },
-                  metaDescription: { type: "string" },
-                  tags: { type: "array", items: { type: "string" } },
-                  status: { type: "string" },
-                },
-              },
-            },
-          },
-        },
+      const extractRes = await base44.functions.invoke("importBlogFile", {
+        fileUrl: uploadRes.file_url,
       });
 
       const posts = extractRes.output?.posts || (Array.isArray(extractRes.output) ? extractRes.output : []);
